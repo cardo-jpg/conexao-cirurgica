@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pauta — Conexão Cirúrgica · 17/06/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07071a;
+  --card:rgba(255,255,255,.05);
+  --card2:rgba(255,255,255,.08);
+  --brd:rgba(255,255,255,.1);
+  --txt:#e8eaf6;
+  --mu:rgba(255,255,255,.55);
+  --accent:#4f6ef7;
+  --accent2:#6b8aff;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --orange:#fb923c;
+  --teal:#2dd4bf;
+}
+html{font-size:20px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 700px at -5% -15%, rgba(25,25,120,.45) 0%, transparent 60%),
+    radial-gradient(800px 600px at 105% 105%, rgba(38,33,191,.18) 0%, transparent 60%),
+    var(--bg);
+}
+.gl{height:3px;background:linear-gradient(90deg,#2621bf,#4285f4,#6b8aff,#2621bf);background-size:300%;animation:gl 4s linear infinite;}
+@keyframes gl{0%{background-position:0%}100%{background-position:300%}}
+
+header{background:rgba(10,10,36,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);}
+.hi{max-width:1000px;margin:0 auto;padding:24px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.brand{font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:4px;}
+h1{font-family:'Fraunces',serif;font-size:1.6rem;color:#fff;}
+h1 em{font-style:italic;color:var(--accent2);}
+.subtitle{font-size:.85rem;color:var(--mu);margin-top:3px;}
+.date-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--brd);border-radius:8px;padding:8px 16px;font-size:.85rem;font-weight:800;color:#fff;}
+
+main{max-width:1000px;margin:0 auto;padding:40px 36px 80px;}
+
+.sec{font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent2);display:flex;align-items:center;gap:10px;margin-bottom:20px;margin-top:48px;}
+.sec:first-child{margin-top:0;}
+.sec::after{content:'';flex:1;height:1px;background:var(--brd);}
+.sec span{background:rgba(107,138,255,.12);border:1px solid rgba(107,138,255,.25);border-radius:6px;padding:2px 10px;}
+
+/* métricas */
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:8px;}
+.m-card{background:var(--card2);border:1px solid var(--brd);border-radius:14px;padding:18px 16px;text-align:center;position:relative;overflow:hidden;}
+.m-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.m-card.c-blue::before{background:var(--accent);}
+.m-card.c-green::before{background:var(--green);}
+.m-card.c-amber::before{background:var(--amber);}
+.m-card.c-red::before{background:var(--red);}
+.m-card.c-teal::before{background:var(--teal);}
+.m-lbl{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--mu);margin-bottom:6px;}
+.m-val{font-size:1.55rem;font-weight:900;color:#fff;line-height:1;}
+.m-sub{font-size:.72rem;color:var(--mu);margin-top:5px;}
+.m-delta{font-size:.72rem;margin-top:5px;}
+.up{color:var(--green);}
+.down{color:var(--red);}
+
+/* diagnóstico */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.diag-card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:20px 22px;}
+.diag-head{font-size:.75rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.diag-head.red{color:var(--red);}
+.diag-head.green{color:var(--green);}
+.diag-list{display:flex;flex-direction:column;gap:10px;}
+.diag-item{display:flex;gap:10px;align-items:flex-start;}
+.diag-dot{width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+.dot-red{background:var(--red);}
+.dot-green{background:var(--green);}
+.diag-txt{font-size:.83rem;color:rgba(255,255,255,.75);line-height:1.55;}
+.diag-txt strong{color:#fff;}
+
+/* caixa de insight */
+.insight{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.25);border-radius:14px;padding:18px 22px;margin-top:14px;display:flex;gap:14px;align-items:flex-start;}
+.ins-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.ins-body{}
+.ins-title{font-size:.85rem;font-weight:900;color:#fbbf24;margin-bottom:5px;}
+.ins-txt{font-size:.83rem;color:rgba(255,255,255,.72);line-height:1.6;}
+
+/* opções estratégicas */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.opt-card{border:1px solid var(--brd);border-radius:14px;padding:20px 22px;position:relative;}
+.opt-card.passive{background:rgba(248,113,113,.05);border-color:rgba(248,113,113,.2);}
+.opt-card.launch{background:rgba(52,211,153,.05);border-color:rgba(52,211,153,.25);}
+.opt-tag{font-size:.65rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+.tag-red{background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.25);}
+.tag-green{background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.3);}
+.opt-title{font-size:.95rem;font-weight:900;color:#fff;margin-bottom:8px;}
+.opt-desc{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.6;}
+.opt-rec{position:absolute;top:14px;right:14px;font-size:.6rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.3);border-radius:20px;padding:2px 9px;}
+
+/* próximos passos */
+.steps{display:flex;flex-direction:column;gap:12px;}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:18px 20px;}
+.step-num{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;color:#fff;flex-shrink:0;}
+.sn-blue{background:var(--accent);}
+.sn-green{background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.3);}
+.sn-amber{background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.25);}
+.sn-teal{background:rgba(45,212,191,.15);color:#2dd4bf;border:1px solid rgba(45,212,191,.3);}
+.sn-purple{background:rgba(192,132,252,.12);color:#c084fc;border:1px solid rgba(192,132,252,.25);}
+.step-body{}
+.step-title{font-size:.92rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.step-desc{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.6;}
+.step-desc strong{color:#e8eaf6;}
+
+/* meta */
+.meta-box{background:linear-gradient(135deg,rgba(107,138,255,.1),rgba(79,110,247,.06));border:1px solid rgba(107,138,255,.3);border-radius:14px;padding:22px 26px;display:flex;gap:40px;align-items:center;flex-wrap:wrap;}
+.meta-item{text-align:center;}
+.meta-lbl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--mu);margin-bottom:6px;}
+.meta-val{font-size:1.4rem;font-weight:900;color:#fff;}
+.meta-current{font-size:.75rem;color:var(--mu);margin-top:3px;}
+.meta-divider{width:1px;height:60px;background:var(--brd);}
+
+/* progress bar */
+.prog-wrap{flex:1;min-width:220px;}
+.prog-lbl{font-size:.72rem;font-weight:700;color:var(--mu);margin-bottom:6px;display:flex;justify-content:space-between;}
+.prog-bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+.prog-fill{height:100%;border-radius:99px;}
+.pf-blue{background:linear-gradient(90deg,#4f6ef7,#6b8aff);}
+.pf-teal{background:linear-gradient(90deg,#2dd4bf,#34d399);}
+
+footer{text-align:center;padding:32px;font-size:.8rem;color:var(--mu);}
+</style>
+</head>
+<body>
+<div class="gl"></div>
+<header>
+  <div class="hi">
+    <div>
+      <div class="brand">Cardô Marketing × Conexão Cirúrgica</div>
+      <h1>Pauta de <em>Reunião</em></h1>
+      <p class="subtitle">Diagnóstico, estratégia e próximos passos</p>
+    </div>
+    <div class="date-badge">📅 17 de Junho de 2026</div>
+  </div>
+</header>
+<div class="gl"></div>
+
+<main>
+
+  <!-- NÚMEROS ATUAIS -->
+  <div class="sec"><span>01</span> Números atuais</div>
+  <div class="metrics">
+    <div class="m-card c-blue">
+      <div class="m-lbl">Seguidores</div>
+      <div class="m-val">5.718</div>
+      <div class="m-delta up">▲ +297 na semana</div>
+    </div>
+    <div class="m-card c-teal">
+      <div class="m-lbl">Grupo WhatsApp</div>
+      <div class="m-val">438</div>
+      <div class="m-delta up">▲ +4 na semana</div>
+    </div>
+    <div class="m-card c-green">
+      <div class="m-lbl">SutuClub</div>
+      <div class="m-val">7</div>
+      <div class="m-sub">assinantes ativos</div>
+    </div>
+    <div class="m-card c-amber">
+      <div class="m-lbl">SurgClub</div>
+      <div class="m-val">2</div>
+      <div class="m-sub">assinantes ativos</div>
+    </div>
+    <div class="m-card c-red">
+      <div class="m-lbl">Faturamento/sem.</div>
+      <div class="m-val">R$99</div>
+      <div class="m-sub">semana passada</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;" class="prog-wrap">
+    <div class="prog-lbl"><span>SutuClub — progresso para meta de 50</span><span>7 / 50</span></div>
+    <div class="prog-bar"><div class="prog-fill pf-blue" style="width:14%"></div></div>
+    <div class="prog-lbl"><span>SurgClub — progresso para meta de 50</span><span>2 / 50</span></div>
+    <div class="prog-bar"><div class="prog-fill pf-teal" style="width:4%"></div></div>
+  </div>
+
+  <!-- DIAGNÓSTICO -->
+  <div class="sec"><span>02</span> Diagnóstico — o que tentamos</div>
+  <div class="diag-grid">
+    <div class="diag-card">
+      <div class="diag-head red">O que não funcionou</div>
+      <div class="diag-list">
+        <div class="diag-item">
+          <div class="diag-dot dot-red"></div>
+          <div class="diag-txt"><strong>Tráfego pago direto para assinatura</strong> — barreira de entrada alta. O lead frio não converte direto para recorrente.</div>
+        </div>
+        <div class="diag-item">
+          <div class="diag-dot dot-red"></div>
+          <div class="diag-txt"><strong>Venda passiva pelo Instagram</strong> — audiência ainda pequena para gerar conversão orgânica consistente.</div>
+        </div>
+        <div class="diag-item">
+          <div class="diag-dot dot-red"></div>
+          <div class="diag-txt"><strong>Lives sem CTA estruturado</strong> — geram interesse (formulários preenchidos) mas não convertem em venda.</div>
+        </div>
+      </div>
+    </div>
+    <div class="diag-card">
+      <div class="diag-head green">O que está funcionando</div>
+      <div class="diag-list">
+        <div class="diag-item">
+          <div class="diag-dot dot-green"></div>
+          <div class="diag-txt"><strong>Crescimento de seguidores</strong> — +297 em uma semana é um bom sinal. A audiência está respondendo ao conteúdo.</div>
+        </div>
+        <div class="diag-item">
+          <div class="diag-dot dot-green"></div>
+          <div class="diag-txt"><strong>Conteúdo de reconstrução</strong> — reels no estilo "tangerina" geram mais engajamento e interesse qualificado.</div>
+        </div>
+        <div class="diag-item">
+          <div class="diag-dot dot-green"></div>
+          <div class="diag-txt"><strong>SurgClub como oferta</strong> — maior ticket e valor percebido. Aluno antigo converteu espontaneamente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="ins-icon">💡</div>
+    <div class="ins-body">
+      <div class="ins-title">Conclusão do diagnóstico</div>
+      <div class="ins-txt">O problema não é o canal — é o funil. A audiência existe e está crescendo. O que falta é um mecanismo de conversão com urgência real. Continuar tentando vender de forma passiva vai gerar os mesmos resultados.</div>
+    </div>
+  </div>
+
+  <!-- DECISÃO ESTRATÉGICA -->
+  <div class="sec"><span>03</span> Decisão estratégica</div>
+  <div class="options">
+    <div class="opt-card passive">
+      <div class="opt-tag tag-red">Opção A — Não recomendado</div>
+      <div class="opt-title">Continuar crescendo e vendendo de forma passiva</div>
+      <div class="opt-desc">Manter as lives semanais, postar conteúdo e esperar a audiência crescer o suficiente para converter organicamente. <strong style="color:#f87171;">Resultado: lento e imprevisível.</strong> Com a base atual de 5.718 seguidores, a matemática não fecha para chegar a 50 assinantes em prazo razoável.</div>
+    </div>
+    <div class="opt-card launch">
+      <div class="opt-rec">Recomendado</div>
+      <div class="opt-tag tag-green">Opção B — Lançamento estruturado</div>
+      <div class="opt-title">Evento de lançamento focado no SurgClub</div>
+      <div class="opt-desc">4–5 dias com pré-aquecimento nas lives, abertura de carrinho e fechamento com urgência real. Gera o movimento que a venda passiva não gera. Foco no SurgClub: maior ticket, maior valor percebido, alinhado com o público de reconstrução cutânea.</div>
+    </div>
+  </div>
+
+  <!-- PRÓXIMOS PASSOS -->
+  <div class="sec"><span>04</span> Próximos passos concretos</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num sn-blue">1</div>
+      <div class="step-body">
+        <div class="step-title">Criar produto de entrada (R$47–97)</div>
+        <div class="step-desc">Assinatura recorrente é uma barreira alta para leads que ainda não conhecem bem o trabalho. Um produto de entrada — <strong>uma aula específica de reconstrução ou um caso clínico em vídeo</strong> — converte mais fácil, coloca dinheiro no caixa e constrói a confiança necessária para o upsell para o SurgClub.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num sn-teal">2</div>
+      <div class="step-body">
+        <div class="step-title">Ativar o grupo de WhatsApp (438 membros)</div>
+        <div class="step-desc">Esses 438 membros são muito mais quentes que qualquer seguidor do Instagram. <strong>Esse grupo ainda não foi trabalhado de verdade para venda.</strong> Uma sequência de mensagens com aquecimento + oferta exclusiva para membros pode gerar conversões rápidas.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num sn-green">3</div>
+      <div class="step-body">
+        <div class="step-title">Coletar depoimentos dos 9 assinantes ativos</div>
+        <div class="step-desc">Com 9 assinantes, qualquer prova social já muda a percepção de quem está em dúvida. <strong>Um áudio, um print ou um vídeo curto</strong> de um assinante falando o que mudou vale mais que qualquer copy. Acionar agora.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num sn-amber">4</div>
+      <div class="step-body">
+        <div class="step-title">Pitch no final de cada live com condição exclusiva</div>
+        <div class="step-desc">No encerramento de cada live, fazer um pitch direto para o SurgClub com <strong>uma condição válida só até meia-noite daquele dia</strong> (desconto, bônus ou aula extra). Quem assiste ao vivo já está aquecido — a falta de urgência é o que impede a conversão.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num sn-purple">5</div>
+      <div class="step-body">
+        <div class="step-title">Dobrar no conteúdo de reconstrução cirúrgica</div>
+        <div class="step-desc">Os dados mostram que o interesse em reconstrução (retalhos, enxertos, tomada de decisão cirúrgica) é consistentemente maior. <strong>Mais reels no estilo "tangerina"</strong>, focados em médicos que já operam e querem evoluir — esse é o público ideal para o SurgClub.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- META 30 DIAS -->
+  <div class="sec"><span>05</span> Meta — próximos 30 dias</div>
+  <div class="meta-box">
+    <div class="meta-item">
+      <div class="meta-lbl">SurgClub</div>
+      <div class="meta-val">10 assinantes</div>
+      <div class="meta-current">atual: 2</div>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <div class="meta-lbl">SutuClub</div>
+      <div class="meta-val">15 assinantes</div>
+      <div class="meta-current">atual: 7</div>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <div class="meta-lbl">Faturamento/mês</div>
+      <div class="meta-val">R$800+</div>
+      <div class="meta-current">atual: ~R$400/mês</div>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <div class="meta-lbl">Grupo WhatsApp</div>
+      <div class="meta-val">500 membros</div>
+      <div class="meta-current">atual: 438</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Cardô Marketing · Reunião Conexão Cirúrgica · Junho 2026</footer>
+</body>
+</html>
